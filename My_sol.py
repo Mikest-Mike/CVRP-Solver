@@ -25,7 +25,7 @@ def parser_cvrp_file(name):
                 continue
             if cur=='demand':
                 parts=line.split()
-                result[cur][int(parts[0])]=(int(parts[1]))
+                result[cur][int(parts[0])-1]=(int(parts[1]))
                 continue
         return result
 def distance_matrix_compute(problem):
@@ -42,8 +42,8 @@ def distance_matrix_compute(problem):
             costs[(j-1,i-1)] = d
     return costs
 problem=parser_cvrp_file('A-n32-k5.vrp')
-costs=distance_matrix_compute(problem)
-print(costs)
+dist=distance_matrix_compute(problem)
+demand=problem['demand']
 
 def parse_solution(name_sol,name_vrp):
     sum_=0
@@ -63,4 +63,25 @@ def parse_solution(name_sol,name_vrp):
             else:
                 return f'smth went wrong, the value is {sum_}'
 print(parse_solution('A-n32-k5.sol','A-n32-k5.vrp'))
-def Nearest_Neighbors(problem):
+def Nearest_Neighbors(problem,dist,demand):
+    result=[]
+    capacity=problem['capacity']
+    cur = 0
+    cur_n = 0
+    while True:
+        cur_dem=0
+        min_dist=100000
+        for j in range(1,problem['dimension']):
+            if demand[j]<=capacity and j not in result:
+                if dist[cur,j]<=min_dist:
+                    min_dist=dist[cur,j]
+                    cur_n = j
+                    cur_dem=demand[j]
+        if cur_n!=cur:
+            capacity-=cur_dem
+            cur=cur_n
+            result.append(cur_n)
+        else:
+            break
+    return result
+print(Nearest_Neighbors(problem,dist,demand))
