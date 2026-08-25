@@ -29,11 +29,11 @@ Instances and code currently live in the same directory (no separate `data/` fol
 - Local search: 2-opt (within routes) and Relocate (between routes)
 - Simulated Annealing with 2-opt/Relocate neighborhoods and an auto-estimated starting temperature
 - Solution validator (capacity, coverage/duplicates, route count) and gap-to-best-known reporting
+- MILP model comparison (Pyomo)
 
 ## Roadmap
 
 - [ ] Clarke-Wright savings heuristic
-- [ ] MILP model comparison (Pyomo/PuLP via CBC/HiGHS)
 - [ ] Benchmark against OR-Tools / Gurobi / VROOM / HGS-CVRP
 - [ ] Possibly extend to VRPTW / PDPTW or real-world (OSM) data
 
